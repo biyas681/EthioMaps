@@ -86,3 +86,18 @@ body, html {
     margin-bottom: 10px;
     padding-bottom: 3px;
 }
+.map-credit {
+  position: fixed;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  padding: 6px 12px;
+  background: rgba(17, 24, 39, 0.85);
+  color: #ffffff;
+  font-size: 11px;
+  border-radius: 6px;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}

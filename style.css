@@ -100,3 +100,18 @@ header {
     header { flex-direction: column; padding-bottom: 20px; }
     .search-container { width: 100%; }
 }
+
+
+.site-footer {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  background: #111827;
+  color: #ffffff;
+  font-size: 13px;
+  margin-top: 40px;
+}
+
+.site-footer p {
+  margin: 0;
+}

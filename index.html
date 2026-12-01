@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EthioMaps | University Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <button id="menuToggle" class="menu-btn" aria-label="Open Menu">
+          ☰
+        </button>
+        <div class="logo">ETHIO<span>MAPS</span></div>
+      </div>
+      <div class="search-container">
+        <input
+          type="text"
+          id="uniSearch"
+          placeholder="Search for a university..."
+          onkeyup="filterMaps()"
+        />
+      </div>
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+      <button id="closeSidebar" class="close-btn">&times;</button>
+
+      <div class="sidebar-content">
+        <h3>Filter by Region</h3>
+        <div class="filter-tabs">
+          <button class="tab-btn active" onclick="filterCategory('all')">
+            All Regions
+          </button>
+          <button class="tab-btn" onclick="filterCategory('tigray')">
+            Tigray
+          </button>
+          <button class="tab-btn" onclick="filterCategory('addis ababa')">
+            Addis Ababa
+          </button>
+          <button class="tab-btn" onclick="filterCategory('amhara')">
+            Amhara
+          </button>
+          <button class="tab-btn" onclick="filterCategory('oromia')">
+            Oromia
+          </button>
+        </div>
+
+        <hr class="divider" />
+
+        <h3>About EthioMaps</h3>
+        <p class="about-text">
+          EthioMaps is a centralized portal providing interactive digital
+          layouts of Ethiopian Universities. Our mission is to simplify campus
+          navigation for students, staff, and visitors across the nation.
+        </p>
+        <div class="contact-info">
+          <p>https://t.me/BiniamOnTg</p>
+          <p>📍 Aksum, Ethiopia</p>
+        </div>
+      </div>
+    </aside>
+
+    <div id="overlay" class="overlay"></div>
+
+    <main>
+      <div class="grid-container" id="uniGrid">
+        <div class="uni-card" data-name="Aksum University" data-region="tigray">
+          <div
+            class="card-image"
+            style="background-image: url(&quot;image/aksum.jpg&quot;)"
+          >
+            <span class="region-tag">Tigray</span>
+          </div>
+
+          <div class="card-content">
+            <h3>Aksum University</h3>
+            <p>Access maps for Main, Referral, and Shire campuses.</p>
+            <a href="aksum/akuindex.html" class="map-link">Open Map</a>
+          </div>
+        </div>
+
+        <div
+          class="uni-card"
+          data-name="Addis Ababa Science and Technology University"
+          data-region="addis ababa"
+        >
+          <div
+            class="card-image"
+            style="background-image: url(&quot;image/aau.png&quot;)"
+          >
+            <span class="region-tag">Addis Ababa</span>
+          </div>
+
+          <div class="card-content">
+            <h3>Addis Ababa Science and Technology University (AASTU)</h3>
+            <p>
+              Interactive campus map for addis ababa Science and Technology
+              University.
+            </p>
+            <a href="aastu/index.html" class="map-link">Open Map</a>
+          </div>
+        </div>
+
+        <div
+          class="uni-card"
+          data-name="Adama Science and Technology University"
+          data-region="oromia"
+        >
+          <div
+            class="card-image"
+            style="background-image: url(&quot;image/adama.jpg&quot;)"
+          >
+            <span class="region-tag">Oromia</span>
+          </div>
+
+          <div class="card-content">
+            <h3>Adama Science and Technology University (ASTU)</h3>
+            <p>
+              Interactive campus map for Adama Science and Technology
+              University.
+            </p>
+            <a href="adama/index.html" class="map-link">Open Map</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Map</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    
+    <link rel="stylesheet" href="../common/main-style.css">
+</head>
+<body>
+
+    <div id="map"></div>
+
+    <div class="location-btn" onclick="toggleTracking()">
+        <img src="https://cdn-icons-png.flaticon.com/512/854/854866.png" alt="GPS">
+    </div>
+
+
+   <div id="drawer" class="side-drawer">
+    <div class="drag-handle" onclick="closeDrawer()"></div> 
+    
+    <button type="button" class="close-btn" onclick="closeDrawer()">×</button>
+    <h2 id="drawer-title"></h2>
+    <div id="drawer-content"></div>
+</div>
+
+<div id="drawer-overlay" class="drawer-overlay" onclick="closeDrawer()"></div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script src="akudata.js"></script>
+
+    <script src="../common/main-logic.js"></script>
+
+</body>
+</html>

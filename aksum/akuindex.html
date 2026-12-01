@@ -31,9 +31,24 @@
 
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
-    <script src="akudata.js"></script>
+    <script>
+  fetch("https://ethiomaps-api.biniambrhane611.workers.dev/api/campus/aksum")
+    .then(response => {
+      if (!response.ok) throw new Error("Failed to load campus data");
+      return response.json();
+    })
+    .then(data => {
+      window.campusData = data;
 
-    <script src="../common/main-logic.js"></script>
+      const script = document.createElement("script");
+      script.src = "../common/main-logic.js";
+      document.body.appendChild(script);
+    })
+    .catch(error => {
+      console.error("EthioMaps loading error:", error);
+      alert("Unable to load campus map data. Please refresh the page.");
+    });
+</script>
 
 </body>
 </html>

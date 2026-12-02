@@ -68,7 +68,39 @@ window.closeDrawer = function () {
   }
 };
 
+// SHARED BUILDING SELECTION FUNCTION
+function selectBuilding(bldg, polygon) {
+  if (selectedPolygon) {
+    selectedPolygon.setStyle({
+      fillOpacity: 0,
+      opacity: 0
+    });
+  }
 
+  polygon.setStyle({
+    fillOpacity: 0.5,
+    opacity: 1
+  });
+
+  selectedPolygon = polygon;
+
+  var center = polygon.getBounds().getCenter();
+  var targetPoint = map.project(center, 18).add([0, 90]);
+  var targetLatLng = map.unproject(targetPoint, 18);
+
+  map.flyTo(targetLatLng, 18, {
+    animate: true,
+    duration: 1
+  });
+
+  var drawer = document.getElementById("drawer");
+
+  document.getElementById("drawer-title").innerText = bldg.name;
+  document.getElementById("drawer-content").innerHTML = bldg.details;
+
+  drawer.classList.remove("expanded");
+  drawer.classList.add("active");
+}
 
 // 4. BUILDING GENERATOR (With Peek & Expand Logic)
 function renderBuildings() {

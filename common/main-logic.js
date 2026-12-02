@@ -225,7 +225,15 @@ function setupBuildingSearch() {
     results.style.display = "block";
   });
 
-  
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      const firstResult = results.querySelector(".search-result");
+
+      if (firstResult) {
+        firstResult.click();
+      }
+    }
+  });
   document.addEventListener("click", function (e) {
     if (!document.getElementById("building-search").contains(e.target)) {
       results.style.display = "none";

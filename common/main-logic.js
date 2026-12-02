@@ -31,9 +31,27 @@ L.control
   })
   .addTo(map);
 
+// 3. BUILDING SEARCH INTERFACE
+function createBuildingSearch() {
+  const searchContainer = document.createElement("div");
+  searchContainer.id = "building-search";
+
+  searchContainer.innerHTML = `
+    <input
+      type="text"
+      id="buildingSearchInput"
+      placeholder="Search for a building..."
+      autocomplete="off"
+    />
+    <div id="buildingSearchResults"></div>
+  `;
+
+  document.getElementById("map").appendChild(searchContainer);
+}
+
+createBuildingSearch();
 
 
-  
 // 3. UPDATED CLOSE FUNCTION
 window.closeDrawer = function () {
   var drawer = document.getElementById("drawer");

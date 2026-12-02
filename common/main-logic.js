@@ -142,7 +142,9 @@ function renderBuildings() {
     // Only add to click-list if it's an actual building
     if (!isBoundary) {
       polygon.on("click", function (e) {
-        L.DomEvent.stopPropagation(e);
+        if (e.originalEvent) {
+          L.DomEvent.stopPropagation(e.originalEvent);
+        }
 
         // Reset previously selected building highlight
         if (selectedPolygon) {

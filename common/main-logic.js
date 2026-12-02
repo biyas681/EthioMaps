@@ -225,7 +225,7 @@ function setupBuildingSearch() {
         const layer = buildingLayers.find((item) => item.building === building);
 
         if (layer) {
-          layer.polygon.fire("click");
+          selectBuilding(building, layer.polygon);
         }
 
         input.value = building.name;

@@ -129,7 +129,8 @@ function renderBuildings() {
       opacity: isBoundary ? 1 : 0,
       weight: s.weight || 2,
       dashArray: s.dashArray || null,
-      interactive: isBoundary ? false : true, // CRITICAL: Allows clicking buildings inside
+      interactive: isBoundary ? false : true,
+      bubblingMouseEvents: false,
     }).addTo(map);
 
     if (!isBoundary) {

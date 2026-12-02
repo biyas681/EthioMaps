@@ -1,60 +1,71 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>University Map</title>
 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
 
-<link rel="stylesheet" href="https://unpkg.com/@tomickigrzegorz/leaflet-rotate@0.3.0/dist/leaflet-rotate.css">
-    
-    <link rel="stylesheet" href="../common/main-style.css">
-</head>
-<body>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@tomickigrzegorz/leaflet-rotate@0.3.0/dist/leaflet-rotate.css"
+    />
 
+    <link rel="stylesheet" href="../common/main-style.css" />
+  </head>
+  <body>
     <div id="map"></div>
 
     <div class="location-btn" onclick="toggleTracking()">
-        <img src="https://cdn-icons-png.flaticon.com/512/854/854866.png" alt="GPS">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/854/854866.png"
+        alt="GPS"
+      />
     </div>
 
+    <div id="drawer" class="side-drawer">
+      <div class="drag-handle" onclick="closeDrawer()"></div>
 
-   <div id="drawer" class="side-drawer">
-    <div class="drag-handle" onclick="closeDrawer()"></div> 
-    
-    <button type="button" class="close-btn" onclick="closeDrawer()">×</button>
-    <h2 id="drawer-title"></h2>
-    <div id="drawer-content"></div>
-</div>
+      <button type="button" class="close-btn" onclick="closeDrawer()">×</button>
+      <h2 id="drawer-title"></h2>
+      <div id="drawer-content"></div>
+    </div>
 
-<div id="drawer-overlay" class="drawer-overlay" onclick="closeDrawer()"></div>
-<div class="map-credit">
-  © 2026 EthioUniversityMaps | Created by fourth year ECE student Biniam Brhane. All
-        rights reserved.
-</div>
+    <div
+      id="drawer-overlay"
+      class="drawer-overlay"
+      onclick="closeDrawer()"
+    ></div>
+    <div class="map-credit">
+      © 2026 EthioUniversityMaps | Created by fourth year ECE student Biniam
+      Brhane. All rights reserved.
+    </div>
 
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
     <script>
-  fetch("https://ethiomaps-api.biniambrhane611.workers.dev/api/campus/aksum")
-    .then(response => {
-      if (!response.ok) throw new Error("Failed to load campus data");
-      return response.json();
-    })
-    .then(data => {
-      window.campusData = data;
+      fetch(
+        "https://ethiomaps-api.biniambrhane611.workers.dev/api/campus/aksum",
+      )
+        .then((response) => {
+          if (!response.ok) throw new Error("Failed to load campus data");
+          return response.json();
+        })
+        .then((data) => {
+          window.campusData = data;
 
-      const script = document.createElement("script");
-      script.src = "../common/main-logic.js";
-      document.body.appendChild(script);
-    })
-    .catch(error => {
-      console.error("EthioMaps loading error:", error);
-      alert("Unable to load campus map data. Please refresh the page.");
-    });
-</script>
-
-</body>
+          const script = document.createElement("script");
+          script.src = "../common/main-logic.js";
+          document.body.appendChild(script);
+        })
+        .catch((error) => {
+          console.error("EthioMaps loading error:", error);
+          alert("Unable to load campus map data. Please refresh the page.");
+        });
+    </script>
+  </body>
 </html>

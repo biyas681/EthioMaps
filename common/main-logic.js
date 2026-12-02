@@ -48,6 +48,9 @@ function createBuildingSearch() {
   `;
 
   document.getElementById("map").appendChild(searchContainer);
+
+  L.DomEvent.disableClickPropagation(searchContainer);
+  L.DomEvent.disableScrollPropagation(searchContainer);
 }
 
 createBuildingSearch();

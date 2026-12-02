@@ -5,6 +5,7 @@ var buildingLayers = [];
 var userMarker, userCircle;
 var isFirstLocation = true;
 
+
 // 2. INITIALIZE MAP
 map = L.map("map", {
   maxZoom: 18,
@@ -13,7 +14,18 @@ map = L.map("map", {
   zoomDelta: 0.25,
   wheelPxPerZoomLevel: 120,
   wheelDebounceTime: 40,
+
+  // MAP ROTATION
+  rotate: true,
+  touchRotate: true,
+  rotateControl: {
+    position: "topleft",
+    behavior: "reset",
+    closeOnZeroBearing: false,
+  },
+
 }).setView(campusData.center, campusData.zoom);
+
 
 L.tileLayer(
   "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",

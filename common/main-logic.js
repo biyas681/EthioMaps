@@ -1,6 +1,7 @@
 // 1. GLOBAL VARIABLES
 var map;
 var selectedPolygon = null;
+
 var userMarker, userCircle;
 var isFirstLocation = true;
 

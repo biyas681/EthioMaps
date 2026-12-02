@@ -306,6 +306,7 @@ window.toggleTracking = function () {
 
 // 7. START
 renderBuildings();
+setupBuildingSearch();
 
 map.on("click", function () {
   closeDrawer();

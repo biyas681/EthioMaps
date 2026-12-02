@@ -18,6 +18,8 @@ map = L.map("map", {
   // MAP ROTATION
   rotate: true,
   touchRotate: true,
+  dragRotate: true,
+  shiftKeyRotate: true,
   rotateControl: {
     position: "topleft",
     behavior: "reset",

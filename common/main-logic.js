@@ -31,6 +31,9 @@ L.control
   })
   .addTo(map);
 
+
+
+  
 // 3. UPDATED CLOSE FUNCTION
 window.closeDrawer = function () {
   var drawer = document.getElementById("drawer");

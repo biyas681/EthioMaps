@@ -132,6 +132,8 @@ function renderBuildings() {
       interactive: isBoundary ? false : true, // CRITICAL: Allows clicking buildings inside
     }).addTo(map);
 
+    
+
     // Only add to click-list if it's an actual building
     if (!isBoundary) {
       polygon.on("click", function (e) {

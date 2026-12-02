@@ -68,6 +68,8 @@ window.closeDrawer = function () {
   }
 };
 
+
+
 // 4. BUILDING GENERATOR (With Peek & Expand Logic)
 function renderBuildings() {
   const styles = {

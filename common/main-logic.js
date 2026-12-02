@@ -163,7 +163,65 @@ function renderBuildings() {
   });
 }
 
+// 5. BUILDING SEARCH LOGIC
+function setupBuildingSearch() {
+  const input = document.getElementById("buildingSearchInput");
+  const results = document.getElementById("buildingSearchResults");
 
+  const buildings = campusData.buildings.filter(
+    (building) => building.type !== "boundary"
+  );
+
+  input.addEventListener("input", function () {
+    const query = this.value.trim().toLowerCase();
+
+    results.innerHTML = "";
+
+    if (!query) {
+      results.style.display = "none";
+      return;
+    }
+
+    const matches = buildings.filter((building) =>
+      building.name.toLowerCase().includes(query)
+    );
+
+    if (matches.length === 0) {
+      results.innerHTML = "<div class='no-results'>No buildings found</div>";
+      results.style.display = "block";
+      return;
+    }
+
+    matches.forEach((building) => {
+      const item = document.createElement("div");
+      item.className = "search-result";
+      item.textContent = building.name;
+
+      item.addEventListener("click", function () {
+        const polygon = buildingLayers.find(
+          (layer) => layer.building === building
+        );
+
+        if (polygon) {
+          polygon.fire("click");
+        }
+
+        input.value = building.name;
+        results.style.display = "none";
+      });
+
+      results.appendChild(item);
+    });
+
+    results.style.display = "block";
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!document.getElementById("building-search").contains(e.target)) {
+      results.style.display = "none";
+    }
+  });
+}
 
 // 5. CLICK TO EXPAND LOGIC
 // Toggles the drawer height when the user taps it

@@ -225,6 +225,7 @@ function setupBuildingSearch() {
     results.style.display = "block";
   });
 
+  
   document.addEventListener("click", function (e) {
     if (!document.getElementById("building-search").contains(e.target)) {
       results.style.display = "none";

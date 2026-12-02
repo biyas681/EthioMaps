@@ -206,12 +206,10 @@ function setupBuildingSearch() {
       item.textContent = building.name;
 
       item.addEventListener("click", function () {
-        const polygon = buildingLayers.find(
-          (layer) => layer.building === building
-        );
+        const layer = buildingLayers.find((item) => item.building === building);
 
-        if (polygon) {
-          polygon.fire("click");
+        if (layer) {
+          layer.polygon.fire("click");
         }
 
         input.value = building.name;

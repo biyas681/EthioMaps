@@ -181,28 +181,7 @@ function renderBuildings() {
           L.DomEvent.stopPropagation(e.originalEvent);
         }
 
-        // Reset previously selected building highlight
-        if (selectedPolygon) {
-          selectedPolygon.setStyle({ fillOpacity: 0, opacity: 0 });
-        }
-
-        this.setStyle({ fillOpacity: 0.5, opacity: 1 });
-        selectedPolygon = this;
-
-        // Focus logic
-        var center = this.getBounds().getCenter();
-        var targetPoint = map.project(center, 18).add([0, 90]);
-        var targetLatLng = map.unproject(targetPoint, 18);
-
-        map.flyTo(targetLatLng, 18, { animate: true, duration: 1 });
-
-        // Update Bottom Sheet
-        var drawer = document.getElementById("drawer");
-        document.getElementById("drawer-title").innerText = bldg.name;
-        document.getElementById("drawer-content").innerHTML = bldg.details;
-
-        drawer.classList.remove("expanded");
-        drawer.classList.add("active");
+        selectBuilding(bldg, this);
       });
     }
   });

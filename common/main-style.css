@@ -155,3 +155,37 @@ body, html {
   color: #777;
 }
 
+
+/* MOBILE RESPONSIVE FIXES */
+@media (max-width: 600px) {
+
+  /* Move search bar away from Leaflet zoom controls */
+  #building-search {
+    top: 15px;
+    left: 65px;
+    right: 15px;
+    width: auto;
+    transform: none;
+  }
+
+  #buildingSearchInput {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 14px;
+  }
+
+  /* Make copyright fit on small screens */
+  .map-credit {
+    width: calc(100% - 20px);
+    box-sizing: border-box;
+    white-space: normal;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  /* Keep location button above the copyright */
+  .location-btn {
+    bottom: 60px;
+    right: 15px;
+  }
+}

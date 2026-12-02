@@ -163,6 +163,8 @@ function renderBuildings() {
   });
 }
 
+
+
 // 5. CLICK TO EXPAND LOGIC
 // Toggles the drawer height when the user taps it
 document.getElementById("drawer").addEventListener("click", function (e) {

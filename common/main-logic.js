@@ -14,7 +14,7 @@ map = L.map("map", {
   zoomDelta: 0.25,
   wheelPxPerZoomLevel: 120,
   wheelDebounceTime: 40,
-
+  
   // MAP ROTATION
   rotate: true,
   touchRotate: true,
